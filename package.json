@@ -1,0 +1,21 @@
+{
+  "name": "my-game",
+  "version": "1.0.0",
+  "description": "HTML5 Desktop Game",
+  "author": "Game Developer",
+  "main": "main.js",
+  "scripts": {
+    "build": "electron-builder --win"
+  },
+  "build": {
+    "appId": "com.mygame.app",
+    "productName": "MyGame",
+    "files": [
+      "**/*",
+      "!.github/**"
+    ],
+    "win": {
+      "target": "portable"
+    }
+  }
+}
