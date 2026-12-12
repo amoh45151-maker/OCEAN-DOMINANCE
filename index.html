@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>OCEAN DOMINANCE – The Evolution of Predators</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="menu-bg-canvas"></canvas>
+
+  <!-- 1. MAIN MENU -->
+  <section id="screen-menu" class="screen active">
+    <div class="menu-container">
+      <div class="logo-wrap">
+        <div class="logo-eyebrow">OCEAN SURVIVAL & EVOLUTION</div>
+        <h1 class="game-logo">OCEAN <span>DOMINANCE</span></h1>
+        <p class="logo-subtitle">THE EVOLUTION OF PREDATORS</p>
+      </div>
+
+      <nav class="menu-buttons">
+        <button id="btn-play" class="btn btn-primary btn-xl">PLAY GAME</button>
+        <button id="btn-collection" class="btn btn-glass">FISH COLLECTION</button>
+        <button id="btn-leaderboard" class="btn btn-glass">LEADERBOARD</button>
+        <button id="btn-settings" class="btn btn-glass">SETTINGS</button>
+        <button id="btn-howto" class="btn btn-glass">HOW TO PLAY</button>
+      </nav>
+
+      <div class="menu-footer">
+        <span id="menu-best-badge">BEST: 0 PTS • HIGHEST: TINY FISH</span>
+        <button id="btn-quick-mute" class="icon-pill">🔊 Sound ON</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. FISH SELECTION -->
+  <section id="screen-select" class="screen">
+    <div class="select-layout">
+      <header class="panel-header">
+        <div>
+          <h2>CHOOSE YOUR STARTING FISH</h2>
+          <p class="muted">Select a species, preview its moves, and dive into the ocean arena.</p>
+        </div>
+        <div class="player-setup-bar">
+          <input id="input-player-name" type="text" maxlength="16" placeholder="Hunter Name" />
+        </div>
+      </header>
+
+      <div class="select-body">
+        <div id="fish-card-grid" class="fish-grid"></div>
+
+        <aside class="preview-panel glass-panel">
+          <div class="preview-stage">
+            <canvas id="preview-fish-canvas" width="380" height="230"></canvas>
+            <div class="preview-overlay-controls">
+              <button id="btn-preview-fish" class="btn btn-sm btn-glass">PREVIEW FISH (BITE / SWIM)</button>
+            </div>
+          </div>
+          <div class="preview-info">
+            <div class="preview-title-row">
+              <h3 id="preview-name">Clownfish</h3>
+              <span id="preview-ability-tag" class="ability-chip">⚡ Speed Boost</span>
+            </div>
+            <p id="preview-desc" class="muted"></p>
+            <div class="stat-bars">
+              <div class="stat-row"><span>Speed</span><div class="bar"><div id="stat-speed" class="fill cyan"></div></div></div>
+              <div class="stat-row"><span>Health</span><div class="bar"><div id="stat-health" class="fill green"></div></div></div>
+              <div class="stat-row"><span>Attack</span><div class="bar"><div id="stat-attack" class="fill red"></div></div></div>
+              <div class="stat-row"><span>Defense</span><div class="bar"><div id="stat-defense" class="fill gold"></div></div></div>
+            </div>
+            <div id="preview-unlock-note" class="unlock-note hidden"></div>
+          </div>
+
+          <div class="select-actions">
+            <button id="btn-select-fish" class="btn btn-secondary">SELECT FISH</button>
+            <button id="btn-start-game" class="btn btn-primary">START GAME</button>
+            <button id="btn-back-menu" class="btn btn-ghost">BACK TO MENU</button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. MODALS -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div id="modal-collection" class="modal glass-panel hidden">
+      <div class="modal-head">
+        <h2>FISH COLLECTION & EVOLUTION TREE</h2>
+        <button class="btn-close" data-close>✕</button>
+      </div>
+      <p class="muted">Evolve during matches to discover all 9 apex stages and unlock bonus starting species.</p>
+      <div id="collection-grid" class="collection-grid"></div>
+    </div>
+
+    <div id="modal-leaderboard" class="modal glass-panel hidden">
+      <div class="modal-head">
+        <h2>OCEAN HALL OF FAME</h2>
+        <button class="btn-close" data-close>✕</button>
+      </div>
+      <div id="leaderboard-table-wrap"></div>
+    </div>
+
+    <div id="modal-settings" class="modal glass-panel hidden">
+      <div class="modal-head">
+        <h2>GAME SETTINGS</h2>
+        <button class="btn-close" data-close>✕</button>
+      </div>
+      <div class="settings-list">
+        <label><span>Master Audio</span><input id="set-muted" type="checkbox" /> <em>Mute All</em></label>
+        <label><span>SFX Volume</span><input id="set-sfx" type="range" min="0" max="1" step="0.05" value="0.7" /></label>
+        <label><span>Music Volume</span><input id="set-music" type="range" min="0" max="1" step="0.05" value="0.45" /></label>
+        <label><span>Control Mode</span>
+          <select id="set-controls">
+            <option value="hybrid">Mouse + Keyboard (Hybrid)</option>
+            <option value="keyboard">Keyboard Only (WASD / Arrows)</option>
+          </select>
+        </label>
+        <label><span>Graphics Quality</span>
+          <select id="set-quality">
+            <option value="high">High (Caustics & Particles)</option>
+            <option value="medium">Balanced</option>
+          </select>
+        </label>
+      </div>
+    </div>
+
+    <div id="modal-howto" class="modal glass-panel hidden">
+      <div class="modal-head">
+        <h2>HOW TO PLAY</h2>
+        <button class="btn-close" data-close>✕</button>
+      </div>
+      <div class="howto-grid">
+        <div class="howto-card">
+          <h4>Swimming & Controls</h4>
+          <p><strong>Move:</strong> Mouse cursor or WASD / Arrow Keys (Touch joystick on mobile).</p>
+          <p><strong>Bite Attack:</strong> Left Click or Spacebar.</p>
+          <p><strong>Dodge Dash:</strong> Right Click or Shift (brief invulnerability).</p>
+          <p><strong>Abilities:</strong> Keys <code>1</code>, <code>2</code>, <code>3</code> or click HUD icons.</p>
+        </div>
+        <div class="howto-card">
+          <h4>Combat & Survival</h4>
+          <p>Eat plankton and smaller fish instantly to grow. Against rivals of similar size, dodge incoming bites, activate abilities, and bite back to devour them for massive XP.</p>
+        </div>
+        <div class="howto-card">
+          <h4>Evolution & Zones</h4>
+          <p>Evolve across 9 stages from <strong>Tiny Fish</strong> to <strong>Megalodon</strong> across the Coral Reef, Kelp Caves, Sunken Galleon, and Abyssal Trench.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. GAMEPLAY SCREEN -->
+  <section id="screen-game" class="screen">
+    <canvas id="game-canvas"></canvas>
+
+    <div id="hud-overlay">
+      <div class="hud-top-left glass-hud">
+        <div class="hud-identity">
+          <span id="hud-player-name">Hunter</span>
+          <span id="hud-zone-badge" class="zone-pill">Sunlit Coral Reef</span>
+        </div>
+        <div class="hud-species-row">
+          <strong id="hud-species">Clownfish</strong>
+          <span id="hud-evo-level">Stage 1/9</span>
+        </div>
+        <div class="hud-bar-group">
+          <div class="hud-bar hp"><div id="hud-hp-fill"></div><span id="hud-hp-text">HP 90/90</span></div>
+          <div class="hud-bar energy"><div id="hud-en-fill"></div><span id="hud-en-text">EN 100</span></div>
+          <div class="hud-bar xp"><div id="hud-xp-fill"></div><span id="hud-xp-text">XP 0/100</span></div>
+        </div>
+        <div class="hud-mini-stats">
+          <span>Size: <strong id="hud-size">20</strong></span>
+          <span>Eaten: <strong id="hud-eaten">0</strong></span>
+          <span>Score: <strong id="hud-score">0</strong></span>
+        </div>
+      </div>
+
+      <div class="hud-top-right">
+        <div class="hud-action-btns">
+          <button id="btn-hud-settings" class="hud-icon-btn" title="Settings">⚙️</button>
+          <button id="btn-hud-pause" class="hud-icon-btn" title="Pause">⏸️</button>
+        </div>
+        <div class="glass-hud hud-leaderboard">
+          <div class="hud-lb-title">TOP PREDATORS <span>LIVE</span></div>
+          <ol id="hud-lb-list"></ol>
+        </div>
+      </div>
+
+      <div id="evo-banner" class="evo-banner hidden">
+        <div class="evo-eyebrow">EVOLUTION UNLOCKED</div>
+        <div id="evo-banner-title" class="evo-title">GREAT WHITE SHARK</div>
+      </div>
+
+      <div id="hud-abilities" class="hud-abilities"></div>
+
+      <div class="hud-minimap-wrap glass-hud">
+        <canvas id="minimap-canvas" width="168" height="112"></canvas>
+      </div>
+
+      <div id="mobile-controls" class="mobile-controls hidden">
+        <div id="joystick-zone" class="joystick-zone">
+          <div id="joystick-knob" class="joystick-knob"></div>
+        </div>
+        <div class="mobile-actions">
+          <button id="touch-dodge" class="touch-btn dodge">DASH</button>
+          <button id="touch-bite" class="touch-btn bite">BITE</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="pause-overlay" class="overlay-modal hidden">
+      <div class="glass-panel pause-card">
+        <h2>GAME PAUSED</h2>
+        <p class="muted">Catch your breath before diving back in.</p>
+        <div class="pause-btns">
+          <button id="btn-resume" class="btn btn-primary">RESUME</button>
+          <button id="btn-pause-settings" class="btn btn-glass">SETTINGS</button>
+          <button id="btn-quit-menu" class="btn btn-ghost">RETURN TO MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="gameover-overlay" class="overlay-modal hidden">
+      <div class="glass-panel gameover-card">
+        <div class="gameover-tag">DEVOURER'S RECKONING</div>
+        <h2>GAME OVER</h2>
+        <p id="go-killer" class="muted">Defeated in the deep.</p>
+        <div class="go-stats-grid">
+          <div class="go-stat"><span>Total Score</span><strong id="go-score">0</strong></div>
+          <div class="go-stat"><span>Fish Eaten</span><strong id="go-eaten">0</strong></div>
+          <div class="go-stat"><span>Biggest Defeated</span><strong id="go-biggest">None</strong></div>
+          <div class="go-stat"><span>Highest Evolution</span><strong id="go-evo">Tiny Fish</strong></div>
+          <div class="go-stat"><span>Survival Time</span><strong id="go-time">0s</strong></div>
+          <div class="go-stat"><span>Final Rank</span><strong id="go-rank">#1</strong></div>
+        </div>
+        <div class="go-buttons">
+          <button id="btn-play-again" class="btn btn-primary">PLAY AGAIN</button>
+          <button id="btn-go-menu" class="btn btn-glass">RETURN TO MAIN MENU</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
